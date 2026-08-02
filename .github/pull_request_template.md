@@ -1,3 +1,7 @@
+## PR type
+- [ ] Team PR (inside my team's copy of the template) — complete the checklist below.
+- [ ] Template contribution (fork → this repository) — see [CONTRIBUTING.md](../CONTRIBUTING.md): keep it template-generic and update the bilingual pair; the checklist below may not apply.
+
 ## What changed?
 
 ## Evidence / originals
