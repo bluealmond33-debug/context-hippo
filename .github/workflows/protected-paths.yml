@@ -1,5 +1,7 @@
 name: Protected paths
-# Blocks protected-file edits arriving from regular member branches.
+# Blocks integrator-only file edits arriving from regular member branches.
+# Canonical access map: _system/GOVERNANCE.md → "Access map" (mirrored by
+# scripts/verify-protected-paths.sh and guard-structure.yml).
 # Role split with guard-structure.yml (see _system/GOVERNANCE.md):
 #   protected-paths = WHICH files are protected (branch-based; integrate/* passes)
 #   guard-structure = WHO may land on main   (author-based; owners pass)
@@ -13,7 +15,9 @@ permissions:
 
 jobs:
   protected-paths:
-    name: Block protected-file edits outside integration branches
+    # No job `name:` on purpose — the status-check context must stay the
+    # plain `protected-paths` that GOVERNANCE.md's branch-protection
+    # snippet registers as a required check.
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
