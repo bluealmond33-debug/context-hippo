@@ -6,41 +6,40 @@
 
 <p align="center"><b>English</b> · <a href="README.ko.md">한국어</a></p>
 
-An Obsidian + GitHub template that takes your team's scattered chats, meetings, links, and documents and **digests them into shared context** that humans and AI read together.
+A GitHub + AI team context template. It takes your team's scattered chats, meetings, links, and documents and **digests them into shared context** that humans and AI read together. Everything is plain Markdown — open it in any editor, including Obsidian.
 
 Context Hippo is not a service that processes everything automatically. Instead, it defines where raw material goes, what gets digested into Markdown, and what becomes official decisions and current state. Humans and AI read the same rules and work from the same project context.
 
+## 10-minute quickstart
+
+1. Click **Use this template**, make your team repository **private**, and clone it.
+2. Open the folder in an AI coding tool like **Claude Code** or **Codex**. The start gate in `AGENTS.md` proposes the **kickoff interview** by itself — it asks your team's working language, then fills the official docs for you. Answer the required questions; anything you skip becomes an open question, not a blocker.
+3. Drop one file into `00 Inbox/` — a meeting transcript, a PDF, a link dump — and say: *"Process the inbox."*
+4. The AI digests it into the numbered folders, keeps the original in `_raw/`, and asks before pushing. Merge the PR — your first shared context is on `main`.
+
+No AI at hand? Follow `Project Hub/ONBOARDING.md` and fill the bracketed placeholders yourself. Context Hippo also works as a plain Obsidian vault — but its biggest wins come from an AI reading and organizing the context alongside you.
+
 ## How it works
 
-### 1. Capture — collect the raw material
-Anything not yet organized — meeting transcripts, links, PDF/PPT/Word files, photos, notes — goes into `00 Inbox/`. Originals are kept in each working folder's `_raw/`.
+1. **Capture** — anything unsorted (transcripts, links, files, notes) lands in `00 Inbox/`; originals are kept in `_raw/`.
+2. **Digest** — a human or AI turns it into a readable Markdown note in the right folder, always pointing back to the original.
+3. **Decide** — confirmed choices go to `02 Decisions/` and `_system/DECISION_LOG.md`; work in progress and blockers to `_system/CURRENT_STATE.md`.
+4. **Reuse** — the next person or AI starts at `Project Hub/HOME.md` and picks up the goal, decisions, and next actions in minutes.
 
-### 2. Digest — turn it into readable Markdown
-A human or AI organizes the original into a Markdown note and files it under meetings, research, worklogs, or outputs depending on its nature. The digest always points back to the original.
+## Team setup
 
-### 3. Decide — update the official context
-Confirmed choices go to `02 Decisions/` and `_system/DECISION_LOG.md`; work in progress and blockers go to `_system/CURRENT_STATE.md`. These files are the team's official baseline.
-
-### 4. Reuse — the next person or AI picks up instantly
-New teammates and AI start from `Project Hub/HOME.md`. Without scanning the whole vault, they get the current goal, decisions, rules, and next actions, then read only the evidence they need.
-
-## Getting started
-
-1. Create your team repository with **Use this template** — and make it **Private**. Contact handles, meeting notes, and unconfirmed ideas accumulate here. This template repository is public, but your team repository should always run private; consider going public only after the project ends and sensitive content has been scrubbed.
-2. Follow `Project Hub/ONBOARDING.md`: the lead prepares the repository (step 0), fills the official docs through the AI **kickoff interview** (`_system/KICKOFF_INTERVIEW.md`, step 1), teammates join via onboarding PRs (step 2), and the first meeting locks in the team agreements (step 3).
-3. Open the cloned folder with an AI tool like Claude Code or Codex and the start gate in `AGENTS.md` launches the kickoff interview automatically — it first asks for your team's working language (English, Korean, or any other). Working without AI? Fill in the bracketed placeholders in `Project Hub/HOME.md`, `_system/TEAM.md`, and `_system/CURRENT_STATE.md` yourself.
-4. Raw material goes to `00 Inbox/`; each member works on a `member/<name>-<task>` branch.
-5. The lead/integrator reviews PRs, gathers them into `integrate/<scope>-YYYY-MM-DD`, and merges to `main`.
+- **Keep the team repository private.** Contact handles, meeting notes, and unconfirmed ideas accumulate here; go public only after the project ends and sensitive content has been scrubbed.
+- Follow `Project Hub/ONBOARDING.md`: the lead prepares the repo and runs the kickoff interview, members join via onboarding PRs, and the first meeting locks in the team agreements.
+- Members work on `member/<name>-<task>` branches; the integrator reviews PRs and merges to `main`. Who may change what: `_system/GOVERNANCE.md`.
 
 ## Structure
 
 ```text
-Project Hub/HOME.md # The dashboard everyone — human or AI — starts from
 AGENTS.md            # Shared rules for AI and humans + kickoff start gate
 CLAUDE.md            # Entry point for Claude Code (imports AGENTS.md)
+Project Hub/         # HOME.md dashboard, repo map, ONBOARDING and TEAM-GUIDE
 _system/             # Current state, decisions, team, glossary, rules — the official baseline
 00 Inbox/            # Unsorted raw material and the intake ledger
-Project Hub/      # Repository map + ONBOARDING.md and TEAM-GUIDE.md
 01 Meetings/         # Meeting notes
 02 Decisions/        # Confirmed ADRs/decisions
 03 Research/         # Research and Markdown digests of PDF/PPT/Word files
@@ -64,25 +63,21 @@ For anything confirmed, propose updates to the decision log and current state.
 For anything undecided, don't guess — leave it as a question.
 ```
 
-## NotebookLM team briefings and Q&A
+## NotebookLM briefings
 
-Context Hippo does not promise automatic GitHub-to-NotebookLM synchronization. It helps you make a reviewed **NotebookLM Handoff package**: one source with the current decisions and changes, ready for a human to upload.
+Context Hippo does not sync to NotebookLM automatically. It helps you build a reviewed **handoff package** a human uploads — one source with the current decisions and changes, ready-to-copy prompts included. Guide: [`06 Team/NOTEBOOKLM-HANDOFF.md`](06%20Team/NOTEBOOKLM-HANDOFF.md) · Template: [`99 Templates/notebooklm-handoff.md`](99%20Templates/notebooklm-handoff.md).
 
-- First time? Read [`06 Team/NOTEBOOKLM-HANDOFF.md`](06%20Team/NOTEBOOKLM-HANDOFF.md).
-- Make a package: copy [`99 Templates/notebooklm-handoff.md`](99%20Templates/notebooklm-handoff.md) into `07 Outputs/`.
-- The handoff file itself includes four ready-to-copy prompts: team briefing, slide outline, onboarding/Q&A, and decision review. Users discover prompts inside the file they upload, rather than having to find a separate prompt library.
+## Originals stay next to their digests
 
-## Keep originals alongside Markdown
+PDF/PPT/Word files and recordings live in each folder's `_raw/`, with the extracted Markdown right beside them and a `> Origin:` first line. Details: `_system/RULES.md`.
 
-Store PDF/PPT/Word files and meeting recordings as originals in the folder's `_raw/`. Put the `.md` extracted with tools like MarkItDown right next to it in the same folder. The first line of a digest names its origin:
+## Governance
 
-```md
-> Origin: _raw/interview-notes.pdf
-```
+The template starts in **single-writer mode**: CI gives signals; reviews and required checks are opt-in for team mode. The access map — which folders members may change directly, and what stays integrator-only — and both modes live in `_system/GOVERNANCE.md`.
 
-## Governance mode
+## Contributing
 
-This template starts in **single-writer mode**: its workflows provide CI signals, while reviews and required checks are not enabled as hard merge gates. Before a fork or a move to a multi-writer team, explicitly decide whether to enable PR requirements, Code Owners review, and required checks. `_system/GOVERNANCE.md` documents both modes and the exact configuration.
+Using the template for your team? You never need [CONTRIBUTING.md](CONTRIBUTING.md). Improving the template itself? Start there.
 
 ## License
 
