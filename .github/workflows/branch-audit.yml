@@ -1,4 +1,4 @@
-name: Branch audit
+name: Weekly audit
 
 on:
   workflow_dispatch:
@@ -19,21 +19,25 @@ jobs:
       - name: Audit remote branches (read-only)
         run: |
           chmod +x scripts/branch-audit.sh
-          scripts/branch-audit.sh origin main | tee branch-audit.md
+          scripts/branch-audit.sh origin main | tee weekly-audit.md
+      - name: Audit Inbox hygiene (read-only)
+        run: |
+          chmod +x scripts/inbox-audit.sh
+          { echo ""; scripts/inbox-audit.sh; } | tee -a weekly-audit.md
       - name: Upload audit report
         uses: actions/upload-artifact@v4
         with:
-          name: branch-audit
-          path: branch-audit.md
+          name: weekly-audit
+          path: weekly-audit.md
       - name: Post report to tracking issue
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          title="Branch audit report"
+          title="Weekly audit report"
           number="$(gh issue list --state open --search "\"$title\" in:title" --json number --jq '.[0].number // empty')"
           if [ -z "$number" ]; then
-            gh issue create --title "$title" --body-file branch-audit.md
+            gh issue create --title "$title" --body-file weekly-audit.md
           else
-            gh issue comment "$number" --body-file branch-audit.md
+            gh issue comment "$number" --body-file weekly-audit.md
           fi
