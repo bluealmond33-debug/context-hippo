@@ -1,50 +1,52 @@
-# NotebookLM Handoff — GitHub 맥락을 질문 가능한 팀 브리핑으로 만들기
+# NotebookLM Handoff — turn GitHub context into a team briefing you can query
 
-## Context Hippo가 하는 일과 하지 않는 일
+> 한국어판: [NOTEBOOKLM-HANDOFF.ko.md](NOTEBOOKLM-HANDOFF.ko.md)
 
-Context Hippo는 GitHub/Obsidian의 자료를 **NotebookLM용 정본 한 개**로 정리하는 데 도움을 줍니다. NotebookLM에 GitHub 저장소를 자동 연결하거나, 변경을 자동 업로드하지는 않습니다.
+## What Context Hippo does and doesn't do
 
-이 구분이 중요합니다. 저장소 전체·raw 회의록·오래된 초안을 전부 올리면 NotebookLM 결과가 흐려지고, 민감한 내용을 잘못 올릴 위험도 있습니다.
+Context Hippo helps you distill your GitHub/Obsidian material into **one canonical source for NotebookLM**. It does not auto-connect a GitHub repository to NotebookLM or auto-upload changes.
 
-## 3분 사용법
+The distinction matters. Uploading the whole repository — raw transcripts, stale drafts and all — blurs NotebookLM's answers and risks uploading something sensitive by mistake.
 
-1. `99 Templates/notebooklm-handoff.md`를 복사합니다.
-2. `07 Outputs/YYYY-MM-DD-notebooklm-handoff.md`로 저장합니다.
-3. `_system/CURRENT_STATE.md`, `_system/DECISION_LOG.md`, 최근 변경과 직접 관련된 근거만 읽어 채웁니다.
-4. 기준 커밋·포함 범위·제외한 내용을 적습니다.
-5. 업로드 전 체크리스트를 통과한 Markdown 또는 PDF 한 개만 NotebookLM에 올립니다.
-6. 문서 안의 **“NotebookLM에서 바로 쓸 질문”**에서 목적에 맞는 프롬프트를 복사합니다.
+## The 3-minute workflow
 
-## 어떤 프롬프트가 있는지 어떻게 알 수 있나
+1. Copy `99 Templates/notebooklm-handoff.md` (Korean teams: `notebooklm-handoff.ko.md`).
+2. Save it as `07 Outputs/YYYY-MM-DD-notebooklm-handoff.md`.
+3. Fill it from `_system/CURRENT_STATE.md`, `_system/DECISION_LOG.md`, and only the evidence directly tied to recent changes.
+4. Record the baseline commit, what is included, and what you excluded.
+5. Upload exactly one Markdown or PDF to NotebookLM — after it passes the pre-upload checklist.
+6. Copy the prompt that matches your goal from the **"Ready-to-use NotebookLM questions"** section inside the document.
 
-프롬프트를 별도 문서에 숨기지 않습니다. **매 Handoff 패키지 안에 목적별 질문 4개를 기본 포함**합니다.
+## How do I know which prompts exist?
 
-| 원하는 결과 | 패키지 안에서 고를 질문 |
+Prompts are not hidden in a separate document. **Every handoff package ships with four purpose-built questions inside it.**
+
+| You want | Pick this question in the package |
 |---|---|
-| 이번 주 팀 공지 | `팀 브리핑` |
-| 발표용 슬라이드 초안 | `발표 슬라이드` |
-| 새 팀원 설명 | `온보딩 / Q&A` |
-| 아직 정하지 못한 일 정리 | `의사결정 검토` |
+| This week's team announcement | `Team briefing` |
+| A slide draft for a presentation | `Presentation slides` |
+| Explaining the project to a new member | `Onboarding / Q&A` |
+| A list of what's still undecided | `Decision review` |
 
-사용자는 NotebookLM을 열기 전에 이 가이드를 외울 필요가 없습니다. 업로드하는 파일의 6절만 보면 됩니다. 이것이 가장 발견하기 쉬운 UX입니다.
+Nobody has to memorize this guide before opening NotebookLM. Section 6 of the uploaded file is all they need — that is the most discoverable UX.
 
-## 안전한 소스 선택
+## Choosing safe sources
 
-### 넣기 좋은 것
-- 현재 상태, 확정된 ADR, 최신 팀 합의
-- 배포·데모에서 실제로 검증한 결과
-- 최근 기간의 변경 요약과 원문 링크
+### Good to include
+- Current state, confirmed ADRs, the latest team agreements
+- Results actually verified in a deploy or demo
+- A summary of recent changes with links to the originals
 
-### 기본적으로 제외할 것
-- `*_raw/`의 원문 전체, 중복 회의록, 폐기된 초안
-- 토큰·키·계정 정보, 개인정보, 고객 데이터
-- 오래된 목표·아직 검증하지 않은 수치·실제 연동처럼 보일 수 있는 설명
+### Excluded by default
+- Full originals from `*_raw/`, duplicate transcripts, abandoned drafts
+- Tokens, keys, account details, personal data, customer data
+- Outdated goals, unverified numbers, descriptions that could read as real integrations
 
-## 권장 운영 방식
+## Recommended cadence
 
-- **슬라이드용:** 최근 확정 사항과 발표에 필요한 근거만 담은 짧은 패키지
-- **팀 Q&A용:** 배경·결정·미해결 항목까지 포함한 패키지
-- **갱신 시점:** 중요한 결정, 데모 상태, 릴리스가 바뀔 때만 새 패키지 생성
-- **추적:** 패키지 첫머리에 기준 commit을 남기고, 다음 패키지는 그 commit 이후의 변경만 비교
+- **For slides:** a short package with only the recent decisions and the evidence the talk needs
+- **For team Q&A:** a fuller package including background, decisions, and open items
+- **When to refresh:** only when a significant decision, the demo status, or a release changes
+- **Tracking:** record the baseline commit at the top of the package; the next package compares only changes after that commit
 
-NotebookLM 생성 한도나 공유 권한은 NotebookLM 계정 설정에 따릅니다. Context Hippo 패키지는 내용을 정리하고 검토하기 쉽게 만들지만, NotebookLM의 생성·업로드·공유를 대신 실행하지 않습니다.
+NotebookLM's generation limits and sharing permissions follow your NotebookLM account settings. A Context Hippo package makes the content easy to organize and review — it does not generate, upload, or share on NotebookLM's behalf.
