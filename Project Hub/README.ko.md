@@ -11,7 +11,9 @@
 | 확정된 선택과 이유 | `_system/DECISION_LOG.md`, `02 Decisions/` |
 | 팀 구성과 담당 | `_system/TEAM.md`, `06 Team/` |
 | 팀 규범(회의·소통·결정) | `_system/WORKING_AGREEMENTS.md` |
+| 기록 작성 규칙(이름·원본·정리본) | `_system/RULES.md` |
 | 누가 무엇을 바꾸는지 / 운영 방식 | `_system/GOVERNANCE.md` |
+| 공용 용어집 | `_system/GLOSSARY.md` |
 | 시작 온보딩·킥오프 | `Project Hub/ONBOARDING.md`, `_system/KICKOFF_INTERVIEW.md` |
 | Git 없이 쓰는 팀원 안내 | `Project Hub/TEAM-GUIDE.md` |
 | 미분류 자료 | `00 Inbox/`, `00 Inbox/INTAKE_INDEX.md` |
@@ -20,8 +22,8 @@
 | 개인 작업 기록 | `04 Worklogs/` |
 | 공식 할 일 | `05 Tasks/` |
 | 산출물 | `07 Outputs/` |
+| 회의·결정·리서치 양식 | `99 Templates/` |
 
 ## 규칙
 - 새 파일을 만들기 전, 이 표에서 맞는 위치를 확인합니다.
 - 공유 파일을 옮기면 `HOME.md`와 이 지도를 함께 갱신합니다.
-- 원본은 삭제하지 말고 해당 폴더의 `_raw/`에 보관합니다.

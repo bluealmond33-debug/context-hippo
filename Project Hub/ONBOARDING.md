@@ -14,13 +14,11 @@
 
 ## Step 0 — Repo setup (lead)
 
-1. Create the team repository with **Use this template**, and make sure to pick **Private**.
-   - The repository accumulates contact handles, meeting notes, unconfirmed ideas, even conflict records. **Always run it private**; consider going public only after the project ends and sensitive content has been scrubbed.
-   - GitHub's free plan allows unlimited collaborators on private repositories.
+1. Create the team repository with **Use this template**, and make sure to pick **Private** (why: `README.md` → "Team setup"). GitHub's free plan allows unlimited collaborators on private repositories.
 2. In Settings → Collaborators, invite every member with **Write** access.
 3. Replace the `{{OWNER_HANDLE}}` placeholders with the integrator's GitHub handle in `.github/CODEOWNERS` and `.github/workflows/guard-structure.yml` (the kickoff interview offers to do this for you).
-4. Choose a governance mode per `_system/GOVERNANCE.md`. The template starts in **single-writer mode** (CI signals, no required review/check gates). Before inviting multiple writers or forking for team use, decide whether to enable `main` branch protection, Code Owners review, and the required `guard` check. On a private repo with the free plan, unavailable protections leave the checks in **CI signal mode** (red ❌ on violations; merging is not physically blocked).
-5. Check the Actions tab to confirm workflows are enabled (weekly Branch audit + the two PR guards).
+4. Choose a governance mode per `_system/GOVERNANCE.md` — the template starts in **single-writer mode**; before inviting multiple writers, decide there whether to enable the team-mode gates.
+5. Check the Actions tab to confirm workflows are enabled (the weekly audit + the two PR guards).
 
 ## Step 1 — Kickoff interview (lead + AI)
 

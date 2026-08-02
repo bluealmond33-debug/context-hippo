@@ -11,7 +11,9 @@
 | Confirmed choices and reasons | `_system/DECISION_LOG.md`, `02 Decisions/` |
 | Team makeup and ownership | `_system/TEAM.md`, `06 Team/` |
 | Team norms (meetings, comms, decisions) | `_system/WORKING_AGREEMENTS.md` |
+| How records are made (naming, originals, digests) | `_system/RULES.md` |
 | Who may change what / enforcement | `_system/GOVERNANCE.md` |
+| Shared glossary | `_system/GLOSSARY.md` |
 | Getting-started onboarding & kickoff | `Project Hub/ONBOARDING.md`, `_system/KICKOFF_INTERVIEW.md` |
 | Git-free guide for members | `Project Hub/TEAM-GUIDE.md` |
 | Unsorted material | `00 Inbox/`, `00 Inbox/INTAKE_INDEX.md` |
@@ -20,8 +22,8 @@
 | Personal work logs | `04 Worklogs/` |
 | Official to-dos | `05 Tasks/` |
 | Deliverables | `07 Outputs/` |
+| Forms for meetings, decisions, research | `99 Templates/` |
 
 ## Rules
 - Before creating a new file, check this table for the right location.
 - If a shared file moves, update `HOME.md` and this map together.
-- Never delete originals; keep them under the folder's `_raw/`.
