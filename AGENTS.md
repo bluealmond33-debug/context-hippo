@@ -14,7 +14,7 @@ The template ships in English. The kickoff interview asks for the team's working
 
 ## Context management — humans upload, AI organizes
 - **Humans only upload into `00 Inbox/`.** The numbered folders (01–07), `_system/`, and the folder structure are created and organized **by AI/automation under owner oversight**. This keeps the context curated to one consistent standard.
-- Non-owners never modify the base folder structure. The protected-file list lives in `_system/INTEGRATION_RULES.md`; who counts as an owner is defined in `_system/GOVERNANCE.md` (template placeholder: `{{OWNER_HANDLE}}`).
+- Non-owners never modify the base folder structure. The access map and who counts as an owner are defined in `_system/GOVERNANCE.md` (template placeholder: `{{OWNER_HANDLE}}`).
 - **AI confirms with the branch's human before pushing.** Especially after digesting new Inbox material: ask "I organized it — push?" and only then push.
 - The default is **single-writer mode**: `protected-paths` CI and `guard-structure` CI provide signals, not required merge gates. Before a fork or multi-writer transition, explicitly choose whether to enable branch protection, Code Owners review, and required checks. *"Was it AI or a human" cannot be told apart technically — enforcement works by path + authenticated PR author and, in team mode, approval instead.* Details: `_system/GOVERNANCE.md`.
 
@@ -22,7 +22,7 @@ The template ships in English. The kickoff interview asks for the team's working
 An item counts as "organized" only when ALL of the following are done. If any is missing, it is not organized:
 
 1. **Digest** — a readable `.md` summary exists in the destination folder (01–07).
-2. **Original moved** — the original is moved (not deleted) to the destination folder's `_raw/` (`_system/UPLOAD_RULES.md`). It does not stay in `00 Inbox/_raw/`.
+2. **Original moved** — the original is moved (not deleted) to the destination folder's `_raw/` (`_system/RULES.md`). It does not stay in `00 Inbox/_raw/`.
 3. **Link** — the origin link at the top of the digest points to the **final location** (the destination folder's `_raw/`). No link may keep pointing into `00 Inbox`.
 4. **Inbox emptied** — the item is removed from `00 Inbox`, and its `INTAKE_INDEX.md` row is set to `classified` with the final location. If it is a duplicate (original/digest already elsewhere), delete only the Inbox copy.
 

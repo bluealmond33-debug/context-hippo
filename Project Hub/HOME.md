@@ -21,5 +21,4 @@
 - Governance (who may change what, and how it's enforced): `_system/GOVERNANCE.md`
 - Shared glossary: `_system/GLOSSARY.md`
 - Repository map: `Project Hub/README.md`
-- Originals / Markdown handling: `_system/UPLOAD_RULES.md`
-- File and branch rules: `_system/PROJECT_RULES.md`, `_system/INTEGRATION_RULES.md`
+- Records and originals: `_system/RULES.md`
