@@ -8,15 +8,15 @@ The template ships in English. The kickoff interview asks for the team's working
 
 ## Read these first
 1. `Project Hub/HOME.md`
-2. `_system/CURRENT_STATE.md`
-3. `_system/DECISION_LOG.md`
-4. Documents in the folders directly relevant to the request
+2. This file (`AGENTS.md`)
+3. `_system/CURRENT_STATE.md`
+4. `_system/DECISION_LOG.md`
+5. Documents in the folders directly relevant to the request
 
-## Context management — humans upload, AI organizes
-- **Humans only upload into `00 Inbox/`.** The numbered folders (01–07), `_system/`, and the folder structure are created and organized **by AI/automation under owner oversight**. This keeps the context curated to one consistent standard.
-- Non-owners never modify the base folder structure. The access map and who counts as an owner are defined in `_system/GOVERNANCE.md` (template placeholder: `{{OWNER_HANDLE}}`).
+## Context management — Inbox first, AI organizes
+- **Preferred flow: Inbox first.** Humans drop unsorted material into `00 Inbox/` and AI digests it into the numbered folders. Members may also record evidence directly in the open folders — `00 Inbox/`, `01 Meetings/`, `03 Research/`, `04 Worklogs/`, `06 Team/`, `07 Outputs/` (not their `README.md` files).
+- Everything else — `_system/`, `02 Decisions/`, `05 Tasks/`, the guides, the folder structure itself — is curated by the integrator and AI under owner oversight. The access map, who counts as an owner, and the operating modes live in `_system/GOVERNANCE.md`.
 - **AI confirms with the branch's human before pushing.** Especially after digesting new Inbox material: ask "I organized it — push?" and only then push.
-- The default is **single-writer mode**: `protected-paths` CI and `guard-structure` CI provide signals, not required merge gates. Before a fork or multi-writer transition, explicitly choose whether to enable branch protection, Code Owners review, and required checks. *"Was it AI or a human" cannot be told apart technically — enforcement works by path + authenticated PR author and, in team mode, approval instead.* Details: `_system/GOVERNANCE.md`.
 
 ## Inbox processing — all four steps, one commit
 An item counts as "organized" only when ALL of the following are done. If any is missing, it is not organized:
@@ -30,9 +30,9 @@ An item counts as "organized" only when ALL of the following are done. If any is
 
 ## Working rules
 - Never invent unverified facts, decisions, or numbers. If unsure, leave it as an open item or question in `_system/CURRENT_STATE.md`.
-- Never delete PDF/PPT/Word/recording originals. Keep originals in `_raw/` and put a readable Markdown digest in the same folder.
+- Never delete PDF/PPT/Word/recording originals. Keep originals in `_raw/` with the digest beside them (details: `_system/RULES.md`).
 - Log your own work in `04 Worklogs/` before and after working.
-- Member branches touch only evidence, drafts, and outputs. Only the integrator changes `_system/`, `02 Decisions/`, `05 Tasks/`, and the guide files (repo root + `Project Hub/`).
+- Member branches stay inside the open folders; the integrator changes everything else (`_system/GOVERNANCE.md`).
 - Anything AI produces — text, code, summaries — ships with its sources and assumptions, left for a human to review.
 
 ## AI prototype work
