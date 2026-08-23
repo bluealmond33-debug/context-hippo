@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
-# Blocks official-baseline file changes on regular member branches.
+# Blocks integrator-only file changes on regular member branches.
+# Canonical access map: _system/GOVERNANCE.md → "Access map".
+# Keep in sync with .github/workflows/guard-structure.yml.
 # Usage: ./scripts/verify-protected-paths.sh [base-ref] [head-ref]
 set -euo pipefail
 
@@ -22,11 +24,12 @@ if ! changed_files="$(git diff --name-only "${base_ref}...${head_ref}")"; then
   exit 2
 fi
 
-is_protected() {
+# Everything is protected except the open folders (minus their README.md).
+is_open() {
   case "$1" in
-    README.md|AGENTS.md|CLAUDE.md|Project\ Hub/*|_system/*|02\ Decisions/*|05\ Tasks/*|.github/*|scripts/*)
-      return 0 ;;
-    00\ Inbox/README.md|01\ Meetings/README.md|02\ Decisions/README.md|03\ Research/README.md|04\ Worklogs/README.md|05\ Tasks/README.md|06\ Team/README.md|07\ Outputs/README.md|90\ Archive/README.md)
+    00\ Inbox/README.md|01\ Meetings/README.md|03\ Research/README.md|04\ Worklogs/README.md|06\ Team/README.md|07\ Outputs/README.md)
+      return 1 ;;
+    00\ Inbox/*|01\ Meetings/*|03\ Research/*|04\ Worklogs/*|06\ Team/*|07\ Outputs/*)
       return 0 ;;
     *) return 1 ;;
   esac
@@ -35,7 +38,7 @@ is_protected() {
 violations=()
 while IFS= read -r path; do
   [[ -z "$path" ]] && continue
-  if is_protected "$path"; then
+  if ! is_open "$path"; then
     violations+=("$path")
   fi
 done <<< "$changed_files"
@@ -45,7 +48,7 @@ if ((${#violations[@]} == 0)); then
   exit 0
 fi
 
-echo "FAIL: branch '$branch' may not change these official baseline files:" >&2
+echo "FAIL: branch '$branch' may not change these integrator-only files:" >&2
 printf '  - %s\n' "${violations[@]}" >&2
 cat >&2 <<'MESSAGE'
 

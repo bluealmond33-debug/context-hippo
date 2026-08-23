@@ -16,6 +16,5 @@
 ## Principles
 
 1. When material arrives, put the original in `00 Inbox/_raw/` first and add a row here.
-2. File by moving with `git mv` to the destination folder (or its `_raw/`) — never by deleting.
-3. For PDF/PPT/Word/recordings, move the original first, then add a Markdown digest in the same destination folder.
-4. An empty active list in `00 Inbox/` means **processing is done** — not that material disappeared.
+2. File by moving with `git mv` — never by deleting. Record rules: `_system/RULES.md`; the four steps: `AGENTS.md` → "Inbox processing".
+3. An empty active list in `00 Inbox/` means **processing is done** — not that material disappeared.

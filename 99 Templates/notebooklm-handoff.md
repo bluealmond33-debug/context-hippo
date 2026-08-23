@@ -1,70 +1,72 @@
-# NotebookLM Handoff — [프로젝트] — YYYY-MM-DD
+# NotebookLM Handoff — [project] — YYYY-MM-DD
 
-> **용도:** GitHub/Obsidian의 변경을 NotebookLM에서 질문·팀 브리핑·슬라이드 생성에 쓸 수 있는 하나의 읽기용 소스로 정리한다.
+<!-- Korean version of this template: notebooklm-handoff.ko.md -->
+
+> **Purpose:** distill the changes in GitHub/Obsidian into a single readable source that NotebookLM can use for questions, team briefings, and slide generation.
 >
-> **중요:** 이 파일은 NotebookLM과 자동 동기화되지 않는다. 업로드 전에는 아래 범위와 민감정보 점검을 사람이 확인한다.
+> **Important:** this file does not sync to NotebookLM automatically. A human checks the scope and sensitive data below before uploading.
 
-## 0. 이 패키지의 기준
+## 0. Baseline of this package
 
-- **기준 브랜치 / 커밋:** `[main / abc1234]`
-- **비교 범위:** `[지난 패키지 커밋] → [현재 커밋]`
-- **작성일:** `[YYYY-MM-DD]`
-- **대상:** `[팀 브리핑 / 온보딩 / 발표 자료 / 의사결정 검토]`
-- **포함한 폴더·문서:** `[경로와 링크]`
-- **제외한 내용:** `[raw 회의록 / 오래된 초안 / 비밀·개인정보 가능 자료]`
+- **Baseline branch / commit:** `[main / abc1234]`
+- **Compared range:** `[previous package commit] → [current commit]`
+- **Written on:** `[YYYY-MM-DD]`
+- **Audience:** `[team briefing / onboarding / presentation / decision review]`
+- **Folders and documents included:** `[paths and links]`
+- **Excluded:** `[raw transcripts / stale drafts / material that may hold secrets or personal data]`
 
-## 1. 먼저 읽을 1분 요약
+## 1. The 1-minute summary to read first
 
-- **프로젝트 목표:** [한 문장]
-- **이번 범위의 핵심 변화:** [최대 3개]
-- **지금 팀이 해야 할 다음 행동:** [최대 3개]
-- **이 문서가 답하지 않는 것:** [알 수 없는 내용·미확정 범위]
+- **Project goal:** [one sentence]
+- **Key changes in this range:** [3 max]
+- **What the team must do next:** [3 max]
+- **What this document does not answer:** [unknowns, undecided scope]
 
-## 2. 확정된 결정
+## 2. Confirmed decisions
 
-| 결정 | 이유 | 근거 |
+| Decision | Why | Evidence |
 |---|---|---|
-| [확정 사항] | [왜 이렇게 정했는가] | `[ADR/회의록/PR 링크]` |
+| [confirmed item] | [why it was decided this way] | `[ADR / meeting note / PR link]` |
 
-## 3. 이번 변경
+## 3. Changes in this range
 
-| 변경 | 영향 | 근거 |
+| Change | Impact | Evidence |
 |---|---|---|
-| [이번 변경] | [사용자·팀·기술에 미치는 영향] | `[commit / 문서 링크]` |
+| [change] | [impact on users, the team, the tech] | `[commit / document link]` |
 
-## 4. 미확정 / 팀 토의가 필요한 것
+## 4. Undecided / needs team discussion
 
-| 질문 | 선택지 또는 현재 가설 | 결정에 필요한 근거 |
+| Question | Options or current hypothesis | Evidence needed to decide |
 |---|---|---|
-| [토의 질문] | [선택지] | [누가 무엇을 확인해야 하는가] |
+| [discussion question] | [options] | [who must verify what] |
 
-## 5. 데모·릴리스 상태 (해당할 때만)
+## 5. Demo / release status (only when relevant)
 
-- **현재 가능한 것:** [검증된 사실만]
-- **아직 검증하지 않은 것:** [검증하지 않은 사실]
-- **실패 시 대안:** [백업 경로]
+- **What works today:** [verified facts only]
+- **Not yet verified:** [unverified claims]
+- **Fallback if it fails:** [backup path]
 
-## 6. NotebookLM에서 바로 쓸 질문
+## 6. Ready-to-use NotebookLM questions
 
-### 팀 브리핑
-> 이 소스만 근거로, 확정된 결정·이번 변경·미확정 토의를 구분한 3분 팀 브리핑을 한국어로 작성해줘. 추측은 넣지 말고, 각 핵심 주장 뒤에 근거 문서명을 적어줘.
+### Team briefing
+> Using only this source, write a 3-minute team briefing that separates confirmed decisions, changes in this range, and open discussions. Add no speculation, and name the evidence document after each key claim.
 
-### 발표 슬라이드
-> 이 소스만 근거로 팀 공유용 슬라이드 초안을 만들어줘. 확정 사항은 핵심 메시지로, 미확정 사항은 마지막의 토의 질문으로 분리해줘. 사실로 검증되지 않은 수치·성과·연동은 만들지 마.
+### Presentation slides
+> Using only this source, draft slides for a team share-out. Put confirmed items in the key messages and undecided items at the end as discussion questions. Invent no numbers, results, or integrations that are not verified facts.
 
-### 온보딩 / Q&A
-> 새 팀원이 이해해야 할 프로젝트 목표, 현재 상태, 확정된 결정, 다음 행동을 순서대로 설명해줘. 오래된 내용이나 미확정 가설은 확정 사실처럼 말하지 마.
+### Onboarding / Q&A
+> Explain, in order, the project goal, current state, confirmed decisions, and next actions a new member must understand. Do not state outdated content or unconfirmed hypotheses as settled facts.
 
-### 의사결정 검토
-> 이 소스에서 아직 결정되지 않은 항목만 표로 정리해줘. 각 항목에 현재 선택지, 이미 있는 근거, 추가로 필요한 검증을 넣어줘.
+### Decision review
+> From this source, list only the items not yet decided, as a table. For each item include the current options, the evidence that already exists, and the additional verification needed.
 
 ---
 
-## 업로드 전 확인
+## Pre-upload checklist
 
-- [ ] 기준 커밋과 비교 범위를 적었다.
-- [ ] API 키·토큰·개인정보·실고객 데이터·비공개 계약 내용을 제외했다.
-- [ ] 오래된 결정과 현재 결정을 혼합하지 않았다.
-- [ ] 원문 근거 링크를 남겼다.
-- [ ] NotebookLM에 올릴 목적에 맞지 않는 raw 자료를 제외했다.
-- [ ] 업로드 후에는 이 파일의 기준 커밋을 NotebookLM 노트에 기록한다.
+- [ ] The baseline commit and compared range are recorded.
+- [ ] API keys, tokens, personal data, real customer data, and private contract terms are excluded.
+- [ ] Old decisions and current decisions are not mixed.
+- [ ] Links to the original evidence are present.
+- [ ] Raw material that doesn't fit this upload's purpose is excluded.
+- [ ] After uploading, this file's baseline commit is recorded in a NotebookLM note.

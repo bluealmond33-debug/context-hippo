@@ -2,7 +2,7 @@
 
 # To manage large originals (decks, recordings, video) with Git LFS:
 # 1) everyone runs `git lfs install`
-# 2) uncomment the lines below (see _system/UPLOAD_RULES.md for criteria)
+# 2) uncomment the lines below (see _system/RULES.md for criteria)
 #*.pdf  filter=lfs diff=lfs merge=lfs -text
 #*.pptx filter=lfs diff=lfs merge=lfs -text
 #*.docx filter=lfs diff=lfs merge=lfs -text
